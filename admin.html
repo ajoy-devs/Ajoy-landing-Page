@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — NovaSocial CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- === LOGIN SCREEN === -->
+  <div class="login-page" id="loginScreen">
+    <div class="login-box">
+      <h1>NovaSocial Admin</h1>
+      <p>Enter your credentials to manage the website.</p>
+      <div class="form-group">
+        <label for="loginUser">Username</label>
+        <input type="text" id="loginUser" placeholder="admin" value="admin">
+      </div>
+      <div class="form-group">
+        <label for="loginPass">Password</label>
+        <input type="password" id="loginPass" placeholder="Enter password">
+      </div>
+      <button class="btn" id="loginBtn">Sign In</button>
+      <div class="login-error" id="loginError">Invalid credentials. Try admin / admin123</div>
+    </div>
+  </div>
+
+  <!-- === ADMIN DASHBOARD === -->
+  <div class="page-content" id="adminDashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2><span>NovaSocial</span></h2>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="active" data-tab="dashboard">📊 <span>Dashboard</span></a>
+        <a href="#" data-tab="services">🛠️ <span>Services</span></a>
+        <a href="#" data-tab="pricing">💰 <span>Pricing</span></a>
+        <a href="#" data-tab="testimonials">⭐ <span>Testimonials</span></a>
+        <a href="#" data-tab="casestudies">📁 <span>Case Studies</span></a>
+        <a href="#" data-tab="faq">❓ <span>FAQ</span></a>
+        <a href="#" data-tab="leads">📬 <span>Leads</span></a>
+        <a href="#" data-tab="settings">⚙️ <span>Settings</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="#" id="logoutBtn">🚪 <span>Logout</span></a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+
+      <!-- Tab: Dashboard -->
+      <div class="tab-content active" id="tab-dashboard">
+        <div class="page-header">
+          <div>
+            <h1>Dashboard</h1>
+            <p>Overview of your site content and leads.</p>
+          </div>
+          <a href="../index.html" target="_blank" class="btn-admin btn-admin-outline">🔍 View Site</a>
+        </div>
+        <div class="dashboard-stats" id="dashStats"></div>
+        <div class="admin-card">
+          <h3>Quick Actions</h3>
+          <p style="color:var(--admin-text-muted);font-size:0.938rem;">Use the sidebar to manage services, pricing, testimonials, case studies, FAQ items, and view submitted leads. All changes save automatically to localStorage and reflect on the live site.</p>
+        </div>
+      </div>
+
+      <!-- Tab: Services -->
+      <div class="tab-content" id="tab-services">
+        <div class="page-header">
+          <div>
+            <h1>Services</h1>
+            <p>Manage your service offerings displayed on the homepage.</p>
+          </div>
+          <button class="btn-admin btn-admin-primary" id="addServiceBtn">+ Add Service</button>
+        </div>
+        <div class="admin-card">
+          <div class="items-list" id="servicesList"></div>
+        </div>
+        <div class="admin-card" id="serviceFormCard" style="display:none;">
+          <h3 id="serviceFormTitle">Add Service</h3>
+          <form class="admin-form" id="serviceForm">
+            <input type="hidden" id="serviceEditId">
+            <div class="form-group">
+              <label for="serviceTitle">Service Title</label>
+              <input type="text" id="serviceTitle" placeholder="e.g., Social Media Growth" required>
+            </div>
+            <div class="form-group">
+              <label for="serviceDescription">Description</label>
+              <textarea id="serviceDescription" placeholder="Describe this service..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="serviceIcon">Icon (emoji)</label>
+              <input type="text" id="serviceIcon" placeholder="e.g., 🚀" maxlength="2" required>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="submit" class="btn-admin btn-admin-primary">Save</button>
+              <button type="button" class="btn-admin btn-admin-outline" id="cancelServiceBtn">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tab: Pricing -->
+      <div class="tab-content" id="tab-pricing">
+        <div class="page-header">
+          <div>
+            <h1>Pricing Packages</h1>
+            <p>Edit your pricing tiers and feature lists.</p>
+          </div>
+          <button class="btn-admin btn-admin-primary" id="addPricingBtn">+ Add Package</button>
+        </div>
+        <div class="admin-card">
+          <div class="items-list" id="pricingList"></div>
+        </div>
+        <div class="admin-card" id="pricingFormCard" style="display:none;">
+          <h3 id="pricingFormTitle">Add Package</h3>
+          <form class="admin-form" id="pricingForm">
+            <input type="hidden" id="pricingEditId">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pricingName">Package Name</label>
+                <input type="text" id="pricingName" placeholder="e.g., Growth" required>
+              </div>
+              <div class="form-group">
+                <label for="pricingPrice">Price (e.g., $2,499)</label>
+                <input type="text" id="pricingPrice" placeholder="$2,499" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="pricingDescription">Short Description</label>
+              <input type="text" id="pricingDescription" placeholder="Most popular plan..." required>
+            </div>
+            <div class="form-group">
+              <label>Features</label>
+              <div class="features-editor" id="featuresEditor"></div>
+              <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" id="addFeatureBtn">+ Add Feature</button>
+            </div>
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="pricingFeatured"> Mark as "Most Popular" (featured)
+              </label>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="submit" class="btn-admin btn-admin-primary">Save Package</button>
+              <button type="button" class="btn-admin btn-admin-outline" id="cancelPricingBtn">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tab: Testimonials -->
+      <div class="tab-content" id="tab-testimonials">
+        <div class="page-header">
+          <div>
+            <h1>Testimonials</h1>
+            <p>Client testimonials shown on the homepage.</p>
+          </div>
+          <button class="btn-admin btn-admin-primary" id="addTestimonialBtn">+ Add Testimonial</button>
+        </div>
+        <div class="admin-card">
+          <div class="items-list" id="testimonialsList"></div>
+        </div>
+        <div class="admin-card" id="testimonialFormCard" style="display:none;">
+          <h3 id="testimonialFormTitle">Add Testimonial</h3>
+          <form class="admin-form" id="testimonialForm">
+            <input type="hidden" id="testimonialEditId">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="testName">Client Name</label>
+                <input type="text" id="testName" placeholder="Sarah Johnson" required>
+              </div>
+              <div class="form-group">
+                <label for="testRole">Role / Company</label>
+                <input type="text" id="testRole" placeholder="CEO, BloomStudio" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="testAvatar">Avatar Initials (e.g., SJ)</label>
+                <input type="text" id="testAvatar" placeholder="SJ" maxlength="2" required>
+              </div>
+              <div class="form-group">
+                <label for="testRating">Rating (1-5)</label>
+                <select id="testRating">
+                  <option value="5">5 Stars</option>
+                  <option value="4">4 Stars</option>
+                  <option value="3">3 Stars</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="testText">Testimonial Text</label>
+              <textarea id="testText" placeholder="Their service was amazing..." required></textarea>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="submit" class="btn-admin btn-admin-primary">Save</button>
+              <button type="button" class="btn-admin btn-admin-outline" id="cancelTestimonialBtn">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tab: Case Studies -->
+      <div class="tab-content" id="tab-casestudies">
+        <div class="page-header">
+          <div>
+            <h1>Case Studies</h1>
+            <p>Portfolio case studies with before/after results.</p>
+          </div>
+          <button class="btn-admin btn-admin-primary" id="addCaseStudyBtn">+ Add Case Study</button>
+        </div>
+        <div class="admin-card">
+          <div class="items-list" id="caseStudiesList"></div>
+        </div>
+        <div class="admin-card" id="caseStudyFormCard" style="display:none;">
+          <h3 id="caseStudyFormTitle">Add Case Study</h3>
+          <form class="admin-form" id="caseStudyForm">
+            <input type="hidden" id="csEditId">
+            <div class="form-group">
+              <label for="csTitle">Title</label>
+              <input type="text" id="csTitle" placeholder="e.g., BloomStudio — 10x Instagram Growth" required>
+            </div>
+            <div class="form-group">
+              <label for="csDescription">Description</label>
+              <textarea id="csDescription" placeholder="Describe the results..." required></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="csBefore">Before Result</label>
+                <input type="text" id="csBefore" placeholder="2K Followers" required>
+              </div>
+              <div class="form-group">
+                <label for="csAfter">After Result</label>
+                <input type="text" id="csAfter" placeholder="25K Followers" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="csTags">Tags (comma separated)</label>
+              <input type="text" id="csTags" placeholder="Instagram Growth, Content Strategy">
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="submit" class="btn-admin btn-admin-primary">Save</button>
+              <button type="button" class="btn-admin btn-admin-outline" id="cancelCaseStudyBtn">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tab: FAQ -->
+      <div class="tab-content" id="tab-faq">
+        <div class="page-header">
+          <div>
+            <h1>FAQ</h1>
+            <p>Frequently asked questions displayed in accordion.</p>
+          </div>
+          <button class="btn-admin btn-admin-primary" id="addFaqBtn">+ Add FAQ</button>
+        </div>
+        <div class="admin-card">
+          <div class="items-list" id="faqList"></div>
+        </div>
+        <div class="admin-card" id="faqFormCard" style="display:none;">
+          <h3 id="faqFormTitle">Add FAQ</h3>
+          <form class="admin-form" id="faqForm">
+            <input type="hidden" id="faqEditId">
+            <div class="form-group">
+              <label for="faqQuestion">Question</label>
+              <input type="text" id="faqQuestion" placeholder="e.g., How long does it take to see results?" required>
+            </div>
+            <div class="form-group">
+              <label for="faqAnswer">Answer</label>
+              <textarea id="faqAnswer" placeholder="Detailed answer..." required></textarea>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="submit" class="btn-admin btn-admin-primary">Save</button>
+              <button type="button" class="btn-admin btn-admin-outline" id="cancelFaqBtn">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tab: Leads -->
+      <div class="tab-content" id="tab-leads">
+        <div class="page-header">
+          <div>
+            <h1>Contact Leads</h1>
+            <p>Submitted contact form inquiries.</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-admin btn-admin-outline" id="exportCsvBtn">📥 Export CSV</button>
+            <button class="btn-admin btn-admin-danger" id="clearLeadsBtn">🗑️ Clear All</button>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div style="overflow-x:auto;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Package</th>
+                  <th>Business</th>
+                  <th>Message</th>
+                </tr>
+              </thead>
+              <tbody id="leadsTableBody"></tbody>
+            </table>
+          </div>
+          <p id="noLeadsMsg" style="color:var(--admin-text-muted);text-align:center;padding:40px 0;display:none;">No leads yet.</p>
+        </div>
+      </div>
+
+      <!-- Tab: Settings -->
+      <div class="tab-content" id="tab-settings">
+        <div class="page-header">
+          <div>
+            <h1>Settings</h1>
+            <p>Site-wide settings and data management.</p>
+          </div>
+        </div>
+        <div class="admin-card">
+          <h3>Data Management</h3>
+          <p style="color:var(--admin-text-muted);font-size:0.938rem;margin-bottom:16px;">Reset all content back to defaults, or export all data as JSON.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-admin btn-admin-primary" id="exportDataBtn">📤 Export All Data (JSON)</button>
+            <button class="btn-admin btn-admin-danger" id="resetDataBtn">⚠️ Reset to Defaults</button>
+          </div>
+        </div>
+        <div class="admin-card">
+          <h3>Hero Settings</h3>
+          <form class="admin-form" id="heroForm">
+            <div class="form-group">
+              <label for="heroHeadline">Hero Headline</label>
+              <input type="text" id="heroHeadline" placeholder="We Grow Your Brand With Data-Driven Social Media">
+            </div>
+            <div class="form-group">
+              <label for="heroSubheadline">Hero Subheadline</label>
+              <textarea id="heroSubheadline" placeholder="From Instagram growth to Meta Ads and SEO..."></textarea>
+            </div>
+            <button type="submit" class="btn-admin btn-admin-primary">Save Hero Settings</button>
+          </form>
+        </div>
+        <div class="admin-card">
+          <h3>Newsletter Subscribers</h3>
+          <p style="color:var(--admin-text-muted);font-size:0.938rem;">Total subscribers: <strong id="subscriberCount">0</strong></p>
+          <button class="btn-admin btn-admin-outline" id="exportSubscribersBtn">📥 Export Subscribers</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
